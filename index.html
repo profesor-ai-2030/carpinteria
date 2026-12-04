@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Montaje el Madero | Carpintería y Reformas</title>
+    <meta name="description"
+        content="Especialistas en parquets, puertas, cocinas y balconeras. Carpintería artesanal con materiales de primera calidad.">
+    <!-- Google Fonts: Comfortaa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --brown-dark: #4E342E;
+            --brown: #6D4C41;
+            --brown-light: #8D6E63;
+            --wood: #A1887F;
+            --cream: #F5F0EB;
+            --white: #FFFFFF;
+            --gray: #4A4A4A;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --font: 'Comfortaa', cursive, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            color: var(--gray);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        #btnPresupuestoNav {
+            /* Layout */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            cursor: pointer;
+
+            /* Tipografía */
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+            white-space: nowrap;
+
+            /* Colores */
+            color: #ffffff;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            border: 2px solid transparent;
+            border-radius: 10px;
+
+            /* Sombra */
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+
+            /* Animación */
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+        }
+
+        /* Hover */
+        #btnPresupuestoNav:hover {
+            background: linear-gradient(135deg, #1e40af, #1e3a8a);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5);
+        }
+
+        /* Focus (accesibilidad) */
+        #btnPresupuestoNav:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 3px;
+        }
+
+        /* Active (click) */
+        #btnPresupuestoNav:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Disabled (opcional) */
+        #btnPresupuestoNav:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ===== UTILIDADES ===== */
+        .container {
+            width: min(1200px, 90%);
+            margin-inline: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            font-family: var(--font);
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--brown-dark);
+            color: var(--white);
+            border-color: var(--brown-dark);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brown);
+            border-color: var(--brown);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--brown-dark);
+            border-color: var(--brown-dark);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--brown-dark);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* ===== BOTONES NEGROS (Hero) ===== */
+        .btn-negro {
+            background-color: #000000 !important;
+            color: #FFFFFF !important;
+            border-color: #000000 !important;
+        }
+
+        .btn-negro:hover {
+            background-color: #222222 !important;
+            border-color: #222222 !important;
+            color: #FFFFFF !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700;
+            color: var(--brown-dark);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--brown-light);
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            z-index: 1000;
+            transition: box-shadow 0.3s;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 300;
+            color: var(--brown-light);
+        }
+
+        /* ===== NAVEGACIÓN ===== */
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 1.6rem;
+        }
+
+        .nav>a,
+        .nav-item>a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--gray);
+            transition: color 0.2s;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem 0;
+            cursor: pointer;
+        }
+
+        .nav>a::after,
+        .nav-item>a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            transition: width 0.3s;
+        }
+
+        .nav>a:hover,
+        .nav-item>a:hover {
+            color: red;
+        }
+
+        .nav>a:hover::after,
+        .nav-item>a:hover::after {
+            width: 100%;
+        }
+
+        .chevron {
+            font-size: 0.7rem;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        /* ===== SUBMENÚS (DROPDOWNS) ===== */
+        .nav-item {
+            position: relative;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(12px);
+            background: var(--white);
+            min-width: 280px;
+            border-radius: 10px;
+            box-shadow: 0 12px 32px rgba(255, 115, 0, 0.9);
+            padding: 0.6rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+            z-index: 100;
+            border-top: 3px solid var(--brown);
+        }
+
+        .dropdown li a {
+            display: block;
+            padding: 0.65rem 1.3rem;
+            font-size: 0.88rem;
+            font-weight: 400;
+            color: var(--gray);
+            transition: background 0.2s, color 0.2s, padding-left 0.2s;
+            white-space: nowrap;
+        }
+
+        .dropdown li a:hover {
+            background: rgb(0, 0, 0);
+            color: wheat;
+            padding-left: 1.6rem;
+        }
+
+        @media (min-width: 769px) {
+            .nav-item:hover .dropdown {
+                opacity: 1;
+                visibility: visible;
+                transform: translateX(-50%) translateY(0);
+            }
+
+            .nav-item:hover .chevron {
+                transform: rotate(180deg);
+            }
+        }
+
+        .nav .btn-presupuesto {
+            background-color: green;
+            color: var(--white);
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.3s, transform 0.2s;
+            transform: .3s ease;
+            box-shadow: 0.3s ease;
+        }
+
+        .nav .btn-presupuesto:hover {
+            background-color: black;
+            transform: scale(1.03);
+            color: var(--white);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+            /* sombra suave */
+        }
+
+        .nav .btn-presupuesto::after {
+            display: none;
+        }
+
+        /* Menú hamburguesa */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.4rem;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 26px;
+            height: 3px;
+            background-color: var(--brown-dark);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+            background-image: url('./entrada.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 47, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-content h1 span {
+            color: #F5D6B3;
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--cream);
+            margin-bottom: 2rem;
+            max-width: 620px;
+            margin-inline: auto;
+            font-weight: 300;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== SERVICIOS ===== */
+        .services {
+            padding: 5rem 0;
+        }
+
+        .services:nth-child(even) {
+            background-color: var(--cream);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            scroll-margin-top: 100px;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 20px rgba(255, 136, 0, 0.5);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .service-card-body {
+            padding: 1.4rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card-body h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card-body p {
+            font-size: 0.92rem;
+            color: var(--gray);
+            font-weight: 300;
+            margin-bottom: 1.1rem;
+            flex: 1;
+        }
+
+        .service-card-body .btn {
+            align-self: flex-start;
+            padding: 0.55rem 1.4rem;
+            font-size: 0.85rem;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-img {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 300px;
+        }
+
+        .about-text h2 {
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            font-weight: 700;
+            color: var(--brown-dark);
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .about-text p {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .about-list {
+            margin-top: 1.5rem;
+        }
+
+        .about-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .about-list li::before {
+            content: '✔';
+            color: var(--brown);
+            font-weight: 700;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        /* ===== CONTACTO ===== */
+        .contact {
+            padding: 5rem 0;
+            background-color: var(--cream);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-item .icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--brown-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            color: var(--brown-dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: var(--font);
+            font-size: 0.95rem;
+            background-color: #fafafa;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--brown);
+            background-color: var(--white);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .contact-form .btn {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--brown-dark);
+            color: var(--cream);
+            padding: 2.5rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .footer-inner p {
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .footer-inner .highlight {
+            font-weight: 600;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--brown-dark);
+            line-height: 1;
+        }
+
+        .modal h2 {
+            font-size: 1.6rem;
+            color: var(--brown-dark);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .modal p {
+            text-align: center;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .modal .form-group {
+            margin-bottom: 0.8rem;
+        }
+
+        .modal .btn {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-img {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 340px;
+                height: 100vh;
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 5rem 1.8rem 2rem;
+                gap: 0.2rem;
+                box-shadow: -8px 0 24px rgba(0, 0, 0, 0.1);
+                transition: right 0.4s ease;
+                z-index: 999;
+                overflow-y: auto;
+            }
+
+            .nav.open {
+                right: 0;
+            }
+
+            .nav>a,
+            .nav-item {
+                width: 100%;
+                padding: 0.7rem 0;
+                border-bottom: 1px solid #eee;
+            }
+
+            .nav-item>a {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .nav .btn-presupuesto {
+                width: 100%;
+                text-align: center;
+                margin-top: 1rem;
+                border-bottom: none;
+            }
+
+            /* Dropdown móvil colapsable */
+            .dropdown {
+                position: static;
+                transform: none;
+                opacity: 1;
+                visibility: visible;
+                box-shadow: none;
+                border-top: none;
+                border-left: 3px solid var(--brown);
+                margin-left: 0.5rem;
+                padding: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.35s ease, padding 0.35s ease;
+                min-width: 0;
+                border-radius: 0;
+            }
+
+            .nav-item.open .dropdown {
+                max-height: 500px;
+                padding: 0.4rem 0;
+            }
+
+            .nav-item.open>a .chevron {
+                transform: rotate(180deg);
+            }
+
+            .dropdown li a {
+                padding: 0.6rem 1rem;
+                font-size: 0.88rem;
+                white-space: normal;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(6px, 6px);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(6px, -6px);
+            }
+
+            .header-inner {
+                padding: 0.6rem 0;
+            }
+
+            .logo img {
+                height: 40px;
+            }
+
+            .logo-text {
+                font-size: 1rem;
+            }
+
+            .hero {
+                /* Ajustes específicos para tablets y móviles */
+                min-height: 85vh;
+                min-height: 85svh;
+                padding: 7rem 1rem 3rem;
+
+                /* Mantiene la imagen cubriendo el área, con encuadre ajustado */
+                background-size: cover;
+                background-position: center 42%;
+                background-repeat: no-repeat;
+            }
+
+            .hero-content {
+                width: 100%;
+                max-width: 800px;
+                margin-inline: auto;
+            }
+
+            .hero-content h1 {
+                font-size: clamp(2rem, 8vw, 2.8rem);
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+                padding-inline: 0.25rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                min-height: 82vh;
+                min-height: 82svh;
+                padding: 6.5rem 1rem 2.5rem;
+                /* Sube o baja este porcentaje si el motivo principal queda descentrado */
+                background-position: center 38%;
+            }
+
+            .hero-content h1 {
+                font-size: clamp(1.85rem, 8.5vw, 2.4rem);
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                padding: 2rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="#inicio" class="logo">
+                <!-- Cambia "logo.png" por la ruta de tu logotipo real -->
+                <img src="logotipo sin fondo.png" alt="Montaje el Madero - Logotipo">
+                <div class="logo-text">
+                    Montaje el Madero
+                    <span><strong>Jorge Gordillo Periañez</strong></span>
+                </div>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav" id="navMenu">
+
+                <!-- SUBMENÚ PARQUETS -->
+                <div class="nav-item">
+                    <a href="#parquets">Parquets <span class="chevron">▾</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#suelo-laminado">Suelo laminado</a></li>
+                        <li><a href="#suelo-vinilico">Suelo vinílico</a></li>
+                        <li><a href="#parquet-flotante">Parquet flotante de madera maciza</a></li>
+                        <li><a href="#tarima-exterior">Tarima exterior</a></li>
+                        <li><a href="#rodapies">Rodapiés, juntas y perfiles</a></li>
+                        <li><a href="#base-aislante">Base aislante para suelo laminado</a></li>
+                    </ul>
+                </div>
+
+                <!-- SUBMENÚ PUERTAS -->
+                <div class="nav-item">
+                    <a href="#puertas">Puertas <span class="chevron">▾</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#acorazadas">Acorazadas</a></li>
+                        <li><a href="#blindadas">Blindadas</a></li>
+                        <li><a href="#interior">Interior</a></li>
+                        <li><a href="#armazones">Armazones Puertas Correderas</a></li>
+                        <li><a href="#rasomuro">Puertas rasomuro</a></li>
+                    </ul>
+                </div>
+
+                <a href="#cocinas">Cocinas</a>
+                <a href="#balconeras">Balconeras</a>
+                <a href="#contacto">Contacto</a>
+                <a href="" id="btnPresupuestoNav">llamadas : 623 42 77 43</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== HERO ===== -->
+        <section class="hero" id="inicio">
+            <div class="container hero-content">
+                <h1>Transformamos la madera en <span>hogar</span></h1>
+                <p>Especialistas en parquets, puertas, cocinas y balconeras. Carpintería artesanal con materiales de
+                    primera calidad y acabados que perduran.</p>
+            </div>
+        </section>
+
+        <!-- ===== PARQUETS ===== -->
+        <section class="services" id="parquets">
+            <div class="container">
+                <h2 class="section-title">Parquets</h2>
+                <p class="section-subtitle">Suelos de madera natural, laminados y vinílicos con instalación profesional.
+                </p>
+                <div class="service-grid">
+
+                    <div class="service-card" id="suelo-laminado">
+                        <img src="parquets/suelolaminado.jpg" alt="Suelo laminado">
+                        <div class="service-card-body">
+                            <h3>Suelo laminado</h3>
+                            <p>Suelos de alta resistencia con multitud de acabados en madera. Fáciles de instalar y
+                                mantener, ideales para cualquier estancia.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+
+                    <div class="service-card" id="suelo-vinilico">
+                        <img src="parquets/suelovinilico.jpg" alt="Suelo vinílico">
+                        <div class="service-card-body">
+                            <h3>Suelo vinílico</h3>
+                            <p>La alternativa moderna al laminado: resistente al agua, cálido al tacto y con un realismo
+                                sorprendente. Perfecto para cocinas y baños.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+
+                    <div class="service-card" id="parquet-flotante">
+                        <img src="parquets/parquetflotante.jpg" alt="Parquet flotante de madera maciza">
+                        <div class="service-card-body">
+                            <h3>Parquet flotante de madera maciza</h3>
+                            <p>Auténtica madera natural con instalación flotante. Roble, nogal y otras especies con
+                                acabados de primera calidad.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+
+                    <div class="service-card" id="tarima-exterior">
+                        <img src="parquets/tarimaexterior.jpg" alt="Tarima exterior">
+                        <div class="service-card-body">
+                            <h3>Tarima exterior</h3>
+                            <p>Maderas tratadas para exteriores: terrazas, porches y jardines. Resistencia y belleza
+                                natural a la intemperie.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+
+                    <div class="service-card" id="rodapies">
+                        <img src="parquets/rodapies.jpg" alt="Rodapiés, juntas y perfiles">
+                        <div class="service-card-body">
+                            <h3>Rodapiés, juntas y perfiles</h3>
+                            <p>Acabados perfectos para tu suelo: rodapiés a juego, juntas de dilatación, perfiles de
+                                transición y remates.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+
+                    <div class="service-card" id="base-aislante">
+                        <img src="parquets/parquetflotante.jpg" alt="Base aislante para suelo laminado">
+                        <div class="service-card-body">
+                            <h3>Base aislante para suelo laminado</h3>
+                            <p>Aislamiento acústico y térmico bajo tu suelo laminado. Mejora el confort y alarga la vida
+                                útil del suelo.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PUERTAS ===== -->
+        <section class="services" id="puertas">
+            <div class="container">
+                <h2 class="section-title">Puertas</h2>
+                <p class="section-subtitle">Puertas de interior y exterior, a medida, con herrajes de calidad.</p>
+                <div class="service-grid">
+
+                    <div class="service-card" id="acorazadas">
+                        <img src="puertas/puertasacorazadas.jpg" alt="Puerta acorazada">
+                        <div class="service-card-body">
+                            <h3>Acorazadas</h3>
+                            <p>Puertas de máxima seguridad con estructura de acero y acabados de calidad. Protección y
+                                estilo para tu hogar.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+
+                    <div class="service-card" id="blindadas">
+                        <img src="puertas/puertasblindadas.jpg" alt="Puerta blindada">
+                        <div class="service-card-body">
+                            <h3>Blindadas</h3>
+                            <p>Puertas blindadas con cerraduras de alta seguridad y refuerzos internos. Tranquilidad sin
+                                renunciar al diseño.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+
+                    <div class="service-card" id="interior">
+                        <img src="puertas/puertasinteriores.jpg" alt="Puerta de interior">
+                        <div class="service-card-body">
+                            <h3>Interior</h3>
+                            <p>Puertas de interior en madera natural, lacadas o con diseños modernos. A medida para cada
+                                estancia.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+
+                    <div class="service-card" id="armazones">
+                        <img src="puertas/puertascorrederas.jpg" alt="Armazones para puertas correderas">
+                        <div class="service-card-body">
+                            <h3>Armazones Puertas Correderas</h3>
+                            <p>Sistemas de armazones y herrajes para puertas correderas. Suavidad, resistencia y diseño
+                                minimalista.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+
+                    <div class="service-card" id="rasomuro">
+                        <img src="puertas/puertasrasomuro.jpg" alt="Puerta rasomuro">
+                        <div class="service-card-body">
+                            <h3>Puertas rasomuro</h3>
+                            <p>Puertas de suelo a techo que se ocultan en el muro. Un toque de sofisticación y amplitud
+                                visual.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== COCINAS ===== -->
+        <section class="services" id="cocinas">
+            <div class="container">
+                <h2 class="section-title">Cocinas</h2>
+                <p class="section-subtitle">Cocinas a medida, funcionales y con diseño. Madera y materiales de primera.
+                </p>
+                <div class="service-grid">
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"
+                            alt="Cocina moderna de madera">
+                        <div class="service-card-body">
+                            <h3>Cocinas modernas</h3>
+                            <p>Líneas limpias, superficies amplias y una paleta de maderas claras y oscuras para crear
+                                ambientes únicos.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=800&q=80"
+                            alt="Cocina rústica de madera">
+                        <div class="service-card-body">
+                            <h3>Cocinas rústicas</h3>
+                            <p>El encanto de la madera maciza y los acabados artesanales. Calidez y tradición en cada
+                                detalle.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80"
+                            alt="Isla de cocina de madera">
+                        <div class="service-card-body">
+                            <h3>Islas y complementos</h3>
+                            <p>Islas centrales, encimeras de madera y soluciones de almacenaje que optimizan el espacio.
+                            </p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== BALCONERAS ===== -->
+        <section class="services" id="balconeras">
+            <div class="container">
+                <h2 class="section-title">Balconeras</h2>
+                <p class="section-subtitle">Cerramientos y barandillas de madera para terrazas y balcones.</p>
+                <div class="service-grid">
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80"
+                            alt="Barandilla de madera para balcón">
+                        <div class="service-card-body">
+                            <h3>Barandillas de madera</h3>
+                            <p>Diseños a medida, tratados para exterior. Seguridad y estética para disfrutar del aire
+                                libre.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=800&q=80"
+                            alt="Cerramiento de terraza de madera">
+                        <div class="service-card-body">
+                            <h3>Cerramientos</h3>
+                            <p>Cerramientos de terrazas y balcones con madera y cristal. Aislamiento y confort durante
+                                todo el año.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80"
+                            alt="Pérgola de madera">
+                        <div class="service-card-body">
+                            <h3>Pérgolas y porches</h3>
+                            <p>Estructuras de madera para crear zonas de sombra y espacios únicos en terrazas y
+                                jardines.</p>
+                            <a href="#contacto" class="btn btn-outline">Más información</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT ===== -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2>Artesanía y precisión en cada proyecto</h2>
+                        <p>En Montaje el Madero combinamos tradición y tecnología para ofrecer soluciones de carpintería
+                            a medida. Trabajamos con maderas nobles y materiales de primera calidad, cuidando cada
+                            detalle desde el diseño hasta la instalación.</p>
+                        <p>Nuestro equipo de profesionales te acompaña en todo el proceso, asesorándote y adaptándose a
+                            tus necesidades y presupuesto.</p>
+                        <ul class="about-list">
+                            <li>Más de 15 años de experiencia en el sector.</li>
+                            <li>Materiales sostenibles y proveedores de confianza.</li>
+                            <li>Proyectos personalizados y acabados de alta calidad.</li>
+                            <li>Garantía y servicio postventa.</li>
+                        </ul>
+                    </div>
+                    <div class="about-img">
+                        <img src="logotipo.jpg" alt="Taller de carpintería">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACTO ===== -->
+        <section class="contact" id="contacto">
+            <div class="container">
+                <h2 class="section-title">Contacto</h2>
+                <p class="section-subtitle">¿Tienes un proyecto en mente? Escríbenos y te asesoramos sin compromiso.</p>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Hablemos de tu proyecto</h3>
+                        <p>Estamos a tu disposición para resolver <br> cualquier duda o concertar una visita.</p>
+                        <div class="contact-item">
+                            <div class="icon">💰 </div>
+                            <span>
+                                <a class="btn btn-primary" href="https://w.app/xcj2dt" role="button">PIDE TU PRESUPUESTO</a>
+                            </span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="icon">✉️</div>
+                            <span>info@prueba2027.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="icon">📍</div>
+                            <span>Calle Ejemplo, 2027, 08015 Barcelona</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="icon">🕒</div>
+                            <span>Lunes a Viernes: 9:00 - 18:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container footer-inner">
+            <p>© 2026 | Creado por <span class="highlight">Profesor Bill Papas</span></p>
+            <p>© 2026 | Todos los Derechos Reservados</p>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Menú hamburguesa ---
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+
+            menuToggle.addEventListener('click', function () {
+                this.classList.toggle('active');
+                navMenu.classList.toggle('open');
+            });
+
+            // --- Submenús en móvil (toggle) ---
+            document.querySelectorAll('.nav-item > a').forEach(link => {
+                link.addEventListener('click', function (e) {
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const parentItem = this.parentElement;
+                        document.querySelectorAll('.nav-item.open').forEach(item => {
+                            if (item !== parentItem) item.classList.remove('open');
+                        });
+                        parentItem.classList.toggle('open');
+                    }
+                });
+            });
+
+            // --- Cerrar menú al hacer clic en un enlace ---
+            document.querySelectorAll('.nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    const parentItem = link.closest('.nav-item');
+                    const isParentLink = parentItem && link.parentElement === parentItem;
+                    if (isParentLink && window.innerWidth <= 768) return;
+
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('open');
+                    document.querySelectorAll('.nav-item.open').forEach(item => item.classList.remove('open'));
+                });
+            });
+
+            // --- Modal de presupuesto ---
+            const modal = document.getElementById('modalPresupuesto');
+            const btnNav = document.getElementById('btnPresupuestoNav');
+            const btnHero = document.getElementById('btnPresupuestoHero');
+            const modalClose = document.getElementById('modalClose');
+
+            function openModal(e) {
+                if (e) e.preventDefault();
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            btnNav.addEventListener('click', openModal);
+            btnHero.addEventListener('click', openModal);
+            modalClose.addEventListener('click', closeModal);
+
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) closeModal();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+            });
+
+            // --- Envío de formularios (simulado) ---
+            document.getElementById('contactForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                alert('¡Gracias por tu mensaje! Te contactaremos en breve.');
+                this.reset();
+            });
+
+            document.getElementById('presupuestoForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                alert('¡Gracias! Hemos recibido tu solicitud de presupuesto. Te contactaremos en menos de 24 horas.');
+                this.reset();
+                closeModal();
+            });
+
+            // --- Smooth scroll ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    if (this.id === 'btnPresupuestoNav' || this.id === 'btnPresupuestoHero') return;
+                    if (window.innerWidth <= 768 && this.parentElement.classList.contains('nav-item')) return;
+
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        const headerOffset = 85;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // --- Sombra del header al hacer scroll ---
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', function () {
+                header.style.boxShadow = window.scrollY > 50
+                    ? '0 4px 16px rgba(0,0,0,0.1)'
+                    : '0 2px 12px rgba(0,0,0,0.06)';
+            });
+        });
+    </script>
+</body>
+
+</html>
